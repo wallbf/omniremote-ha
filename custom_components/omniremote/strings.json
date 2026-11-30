@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to OmniRemote",
+        "description": "Choose the local Unix socket or the TCP JSON API exposed by the OmniRemote core.",
+        "data": {
+          "connection_type": "Connection type",
+          "socket_path": "Unix socket path",
+          "url": "HTTP URL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the OmniRemote API.",
+      "invalid_connection": "Enter a Unix socket path or a valid http:// URL."
+    },
+    "abort": {
+      "already_configured": "This OmniRemote endpoint is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OmniRemote connection",
+        "data": {
+          "connection_type": "Connection type",
+          "socket_path": "Unix socket path",
+          "url": "HTTP URL"
+        }
+      }
+    }
+  },
+  "entity": {
+    "remote": {"name": "Remote"},
+    "switch": {"power": {"name": "Power"}},
+    "binary_sensor": {"connectivity": {"name": "Connectivity"}},
+    "button": {
+      "up": {"name": "Up"},
+      "down": {"name": "Down"},
+      "left": {"name": "Left"},
+      "right": {"name": "Right"},
+      "ok": {"name": "OK"},
+      "home": {"name": "Home"},
+      "back": {"name": "Back"},
+      "menu": {"name": "Menu"},
+      "volume_up": {"name": "Volume up"},
+      "volume_down": {"name": "Volume down"},
+      "mute": {"name": "Mute"},
+      "play_pause": {"name": "Play/Pause"},
+      "wakeup": {"name": "Wake up"},
+      "sleep": {"name": "Sleep"}
+    }
+  }
+}

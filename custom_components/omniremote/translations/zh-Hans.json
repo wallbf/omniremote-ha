@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接 OmniRemote",
+        "description": "选择 OmniRemote 核心提供的本地 Unix Socket 或 TCP JSON API。",
+        "data": {
+          "connection_type": "连接方式",
+          "socket_path": "Unix Socket 路径",
+          "url": "HTTP 地址"
+        },
+        "data_description": {
+          "connection_type": "同机 Add-on 使用 unix，独立部署使用 http。",
+          "socket_path": "例如 /share/omniremote/control.sock。",
+          "url": "例如 http://127.0.0.1:8787。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接 OmniRemote API，请检查 Socket 或地址后重试。",
+      "invalid_connection": "请填写 Unix Socket 路径或有效的 http:// 地址。"
+    },
+    "abort": {
+      "already_configured": "该 OmniRemote 端点已经配置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "OmniRemote 连接",
+        "description": "修改此集成使用的连接端点。",
+        "data": {
+          "connection_type": "连接方式",
+          "socket_path": "Unix Socket 路径",
+          "url": "HTTP 地址"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接 OmniRemote API，请检查 Socket 或地址后重试。",
+      "invalid_connection": "请填写 Unix Socket 路径或有效的 http:// 地址。"
+    }
+  },
+  "entity": {
+    "remote": {
+      "name": "遥控器"
+    },
+    "switch": {
+      "power": {
+        "name": "电源"
+      }
+    },
+    "binary_sensor": {
+      "connectivity": {
+        "name": "连通性"
+      }
+    },
+    "button": {
+      "up": {"name": "上"},
+      "down": {"name": "下"},
+      "left": {"name": "左"},
+      "right": {"name": "右"},
+      "ok": {"name": "确定"},
+      "home": {"name": "主页"},
+      "back": {"name": "返回"},
+      "menu": {"name": "菜单"},
+      "volume_up": {"name": "音量加"},
+      "volume_down": {"name": "音量减"},
+      "mute": {"name": "静音"},
+      "play_pause": {"name": "播放/暂停"},
+      "wakeup": {"name": "唤醒"},
+      "sleep": {"name": "休眠"}
+    }
+  }
+}
