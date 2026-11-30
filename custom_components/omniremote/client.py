@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 import asyncio
 from typing import Any
@@ -45,8 +46,8 @@ class ConnectionInfo:
         return {CONF_CONNECTION_TYPE: CONNECTION_HTTP, CONF_URL: self.url or ""}
 
 
-def normalize_connection(data: dict[str, Any]) -> ConnectionInfo:
-    if not isinstance(data, dict):
+def normalize_connection(data: Mapping[str, Any]) -> ConnectionInfo:
+    if not isinstance(data, Mapping):
         raise ValueError("Connection settings must be an object")
     kind = data.get(CONF_CONNECTION_TYPE, CONNECTION_UNIX)
     if kind == CONNECTION_UNIX:
@@ -68,7 +69,7 @@ def normalize_connection(data: dict[str, Any]) -> ConnectionInfo:
     raise ValueError("connection_type must be unix or http")
 
 
-def connection_from_entry(data: dict[str, Any]) -> ConnectionInfo:
+def connection_from_entry(data: Mapping[str, Any]) -> ConnectionInfo:
     return normalize_connection(data)
 
 

@@ -36,7 +36,8 @@ class OmniRemoteCoordinator(DataUpdateCoordinator[Snapshot]):
             update_interval=timedelta(seconds=DEFAULT_SCAN_INTERVAL),
         )
         self.entry = entry
-        connection = connection_from_entry(entry.data)
+        merged = {**entry.data, **(getattr(entry, "options", None) or {})}
+        connection = connection_from_entry(merged)
         session = async_get_clientsession(hass)
         self.client = OmniRemoteClient.from_connection(connection, session=session)
 

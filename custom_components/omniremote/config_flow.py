@@ -22,6 +22,7 @@ from .const import (
     CONNECTION_UNIX,
     DEFAULT_SOCKET_PATH,
     DEFAULT_TITLE,
+    DEFAULT_URL,
     DOMAIN,
 )
 
@@ -31,13 +32,16 @@ def _schema(defaults: dict[str, Any]) -> vol.Schema:
         {
             vol.Required(
                 CONF_CONNECTION_TYPE,
-                default=defaults.get(CONF_CONNECTION_TYPE, CONNECTION_UNIX),
+                default=defaults.get(CONF_CONNECTION_TYPE, CONNECTION_HTTP),
             ): vol.In(CONNECTION_TYPES),
             vol.Optional(
                 CONF_SOCKET_PATH,
                 default=defaults.get(CONF_SOCKET_PATH, DEFAULT_SOCKET_PATH),
             ): str,
-            vol.Optional(CONF_URL, default=defaults.get(CONF_URL, "")): str,
+            vol.Optional(
+                CONF_URL,
+                default=defaults.get(CONF_URL, DEFAULT_URL),
+            ): str,
         }
     )
 
@@ -76,11 +80,10 @@ class OmniRemoteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 class OmniRemoteOptionsFlow(config_entries.OptionsFlow):
     def __init__(self, config_entry=None) -> None:
-        if config_entry is not None:
-            self.config_entry = config_entry
+        self._config_entry = config_entry
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
-        entry = self.config_entry
+        entry = getattr(self, "config_entry", None) or self._config_entry
         errors: dict[str, str] = {}
         defaults = dict(entry.data)
         defaults.update(entry.options)

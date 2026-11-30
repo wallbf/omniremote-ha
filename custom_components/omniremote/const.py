@@ -7,6 +7,7 @@ import re
 DOMAIN = "omniremote"
 DEFAULT_TITLE = "OmniRemote"
 DEFAULT_SOCKET_PATH = "/share/omniremote/control.sock"
+DEFAULT_URL = "http://127.0.0.1:8787"
 DEFAULT_TIMEOUT = 10
 DEFAULT_SCAN_INTERVAL = 10
 

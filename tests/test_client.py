@@ -1,4 +1,5 @@
 import asyncio
+from types import MappingProxyType
 
 import aiohttp
 import pytest
@@ -27,6 +28,11 @@ def test_normalize_connection_variants():
     assert http.unique_id == "http:http://127.0.0.1:8787"
 
     assert http.entry_data() == {"connection_type": "http", "url": "http://127.0.0.1:8787"}
+
+    proxied = normalize_connection(
+        MappingProxyType({"connection_type": "http", "url": "http://127.0.0.1:8787"})
+    )
+    assert proxied == http
 
 
 @pytest.mark.parametrize(
